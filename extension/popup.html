@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autocomplete Manager for Outlook</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-row">
+        <h1>Autocomplete Manager</h1>
+        <span id="count-badge" class="count-label">0 hidden</span>
+      </div>
+      <p class="subtitle">Blocked addresses are hidden from Outlook To, Cc, and Bcc suggestions.</p>
+    </header>
+
+    <form id="add-form" class="add-form" novalidate>
+      <label for="add-input" class="sr-only">Add email address to blacklist</label>
+      <input
+        id="add-input"
+        type="email"
+        placeholder="Add email (e.g. old@example.com)"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      >
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+    <div class="search-row">
+      <label for="search-input" class="sr-only">Search blacklisted addresses</label>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search blocked addresses..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
+
+    <main class="list-wrapper">
+      <ul id="blacklist-ul" class="blacklist-ul" aria-label="Blacklisted email addresses"></ul>
+      <div id="empty-state" class="empty-state" hidden></div>
+    </main>
+
+    <section id="clear-confirm-bar" class="confirm-bar" hidden>
+      <span id="clear-confirm-text">Remove all blocked addresses?</span>
+      <div class="confirm-actions">
+        <button id="confirm-clear-btn" type="button" class="btn btn-danger btn-sm">Confirm</button>
+        <button id="cancel-clear-btn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button id="import-btn" type="button" class="btn btn-secondary btn-sm">Import JSON</button>
+        <button id="export-btn" type="button" class="btn btn-secondary btn-sm">Export JSON</button>
+        <button id="clear-btn" type="button" class="btn btn-danger-outline btn-sm">Clear All</button>
+        <input id="import-file-input" type="file" accept=".json,application/json" hidden>
+      </div>
+
+      <div class="footer-meta">
+        <label class="debug-toggle">
+          <input id="debug-checkbox" type="checkbox">
+          <span>Diagnostic logging</span>
+        </label>
+        <span class="privacy-note">Stored locally only</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

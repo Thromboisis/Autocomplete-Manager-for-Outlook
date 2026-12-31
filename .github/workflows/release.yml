@@ -1,0 +1,89 @@
+name: Release Extension
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - package.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Detect new version in package.json
+        id: version_check
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: npx --yes tsx scripts/check-version.ts
+
+      - name: Install dependencies
+        if: steps.version_check.outputs.should_release == 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Typecheck & run unit tests
+        if: steps.version_check.outputs.should_release == 'true'
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build web app & package MV3 extension ZIP
+        if: steps.version_check.outputs.should_release == 'true'
+        run: |
+          npm run build
+          npm run build:extension
+
+      - name: Publish GitHub Release
+        if: steps.version_check.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version_check.outputs.tag }}
+          VERSION: ${{ steps.version_check.outputs.version }}
+        run: |
+          ZIP_FILE="release/outlook-autocomplete-manager-v${VERSION}.zip"
+          STORE_ZIP_FILE="release/outlook-autocomplete-manager-v${VERSION}-chrome-web-store.zip"
+          CHECKSUM_FILE="release/SHA256SUMS.txt"
+
+          cat <<EOF > release/NOTES.md
+          ### Installing in Edge or Chrome (unpacked)
+          1. Download and extract \`outlook-autocomplete-manager-v${VERSION}.zip\`.
+          2. Open \`edge://extensions/\` or \`chrome://extensions/\` and enable **Developer mode**.
+          3. Click **Load unpacked** and select the extracted \`outlook-autocomplete-manager\` folder.
+
+          ### Uploading to the Chrome Web Store
+          Upload \`outlook-autocomplete-manager-v${VERSION}-chrome-web-store.zip\` directly in the Chrome Web Store Developer Dashboard (\`manifest.json\` is at the archive root).
+          EOF
+
+          gh release create "${TAG}" \
+            "${ZIP_FILE}" \
+            "${STORE_ZIP_FILE}" \
+            "${CHECKSUM_FILE}" \
+            --title "Autocomplete Manager for Outlook ${TAG}" \
+            --notes-file release/NOTES.md \
+            --generate-notes

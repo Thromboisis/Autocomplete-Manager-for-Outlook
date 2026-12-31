@@ -1,0 +1,6 @@
+{
+  "name": "Outlook Autocomplete Manager",
+  "description": "Manifest V3 Chrome and Edge extension builder, live Outlook autocomplete simulator, and local blacklist manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
