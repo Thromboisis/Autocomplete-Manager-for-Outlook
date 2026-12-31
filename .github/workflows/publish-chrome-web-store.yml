@@ -1,0 +1,91 @@
+name: Publish to Chrome Web Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Upload draft only, or submit for review (staged or default auto-publish)'
+        required: true
+        default: 'draft'
+        type: choice
+        options:
+          - draft
+          - staged
+          - default
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-cws-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-chrome-web-store:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Chrome Web Store credentials
+        id: check_secrets
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$CWS_PUBLISHER_ID" ] || [ -z "$CWS_EXTENSION_ID" ] || [ -z "$CWS_CLIENT_ID" ] || [ -z "$CWS_CLIENT_SECRET" ] || [ -z "$CWS_REFRESH_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "::error::Missing Chrome Web Store secrets. Add CWS_PUBLISHER_ID, CWS_EXTENSION_ID, CWS_CLIENT_ID, CWS_CLIENT_SECRET, and CWS_REFRESH_TOKEN under Settings -> Secrets and variables -> Actions."
+              exit 1
+            else
+              echo "Skipping automatic Chrome Web Store upload because CWS_* repository secrets are not configured yet."
+            fi
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Typecheck & run unit tests
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: |
+          npm run lint
+          npm test
+
+      - name: Package Chrome Web Store ZIP
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: npm run build:extension
+
+      - name: Upload / Publish to Chrome Web Store (API v2)
+        if: steps.check_secrets.outputs.configured == 'true'
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISH_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.CWS_AUTO_PUBLISH_MODE || 'draft' }}
+        run: npm run publish:cws

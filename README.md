@@ -87,13 +87,31 @@ The workflow in `.github/workflows/release.yml` runs on pushes to `main`/`master
 
 To publish a new release, bump `"version"` in `package.json` and push to `main`.
 
+### Optional: Auto-Publish to the Chrome Web Store
+
+After completing your first manual upload in the Chrome Web Store Developer Dashboard, you can enable `.github/workflows/publish-chrome-web-store.yml` (built on the Chrome Web Store API v2) by adding five repository secrets under **Settings → Secrets and variables → Actions → Secrets**:
+
+| Secret | Where to find it |
+| --- | --- |
+| `CWS_PUBLISHER_ID` | Chrome Web Store Developer Dashboard → **Account** page |
+| `CWS_EXTENSION_ID` | The 32-character item ID in your extension's Dashboard URL |
+| `CWS_CLIENT_ID` | Google Cloud Console OAuth 2.0 Client ID (with Chrome Web Store API enabled) |
+| `CWS_CLIENT_SECRET` | Matching OAuth 2.0 Client Secret |
+| `CWS_REFRESH_TOKEN` | OAuth refresh token authorized for scope `https://www.googleapis.com/auth/chromewebstore` |
+
+- **Manual runs:** Go to **Actions → Publish to Chrome Web Store → Run workflow** and choose `draft` (upload only), `staged` (submit for review and hold after approval), or `default` (submit for review and publish automatically once approved).
+- **Automatic runs on GitHub Releases:** When a GitHub Release is published, the workflow automatically uploads a `draft` (or uses the optional repository variable `CWS_AUTO_PUBLISH_MODE` set to `draft`, `staged`, or `default`). If secrets are not set yet, it safely skips without failing.
+
 ---
 
 ## Project Structure
 
 ```text
-├── .github/workflows/release.yml   # Automated version-gated GitHub Release workflow
+├── .github/workflows/
+│   ├── release.yml                 # Automated version-gated GitHub Release workflow
+│   └── publish-chrome-web-store.yml# Optional Chrome Web Store API v2 upload/publish workflow
 ├── PRIVACY.md                      # Privacy policy & Chrome Web Store submission reference
+├── store-assets/                   # 1280x800 screenshots, 440x280 promo tile & listing copy
 ├── extension/                      # Ready-to-load unpacked Manifest V3 extension files
 │   ├── icons/                      # 16, 32, 48, and 128 px PNG icons
 │   ├── manifest.json
@@ -103,6 +121,6 @@ To publish a new release, bump `"version"` in `package.json` and push to `main`.
 │   ├── popup.html
 │   ├── popup.css
 │   └── popup.js
-├── scripts/                        # Version check & release ZIP packaging scripts
+├── scripts/                        # Version check, release ZIP builder & CWS API v2 publisher
 └── src/                            # Interactive web sandbox, DOM inspector & source templates
 ```

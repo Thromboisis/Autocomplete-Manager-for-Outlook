@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:extension": "tsx scripts/build-release.ts",
     "check:version": "tsx scripts/check-version.ts",
-    "test": "tsx --test src/utils/blacklist.test.ts src/utils/zip.test.ts scripts/release-utils.test.ts",
+    "publish:cws": "tsx scripts/publish-cws.ts",
+    "test": "tsx --test src/utils/blacklist.test.ts src/utils/zip.test.ts scripts/release-utils.test.ts scripts/cws-utils.test.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist release server.js",
     "lint": "tsc --noEmit"
