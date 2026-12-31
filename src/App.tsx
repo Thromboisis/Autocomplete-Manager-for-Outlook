@@ -152,17 +152,17 @@ export default function App() {
     const iconFiles = getExtensionIconFiles();
     const entries = [
       ...extensionFiles.map((file) => ({
-        name: `outlook-autocomplete-manager/${file.filename}`,
+        name: `autocomplete-manager-for-outlook/${file.filename}`,
         content: file.content,
       })),
       ...iconFiles.map((icon) => ({
-        name: `outlook-autocomplete-manager/${icon.filename}`,
+        name: `autocomplete-manager-for-outlook/${icon.filename}`,
         content: icon.bytes,
       })),
     ];
-    downloadZipBundle(entries, 'outlook-autocomplete-manager-mv3.zip');
+    downloadZipBundle(entries, 'autocomplete-manager-for-outlook-mv3.zip');
     setDownloadNotice(
-      `Downloaded outlook-autocomplete-manager-mv3.zip (${extensionFiles.length} code files + ${iconFiles.length} PNG icons)`
+      `Downloaded autocomplete-manager-for-outlook-mv3.zip (${extensionFiles.length} code files + ${iconFiles.length} PNG icons)`
     );
     window.setTimeout(() => setDownloadNotice(null), 3500);
   };

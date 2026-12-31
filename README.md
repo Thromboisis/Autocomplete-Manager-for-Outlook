@@ -33,11 +33,11 @@ Works with:
 
 ### Option 1: Download from GitHub Releases (recommended)
 
-1. Open the **Releases** page on GitHub and download `outlook-autocomplete-manager-vX.Y.Z.zip`.
-2. Extract the ZIP archive so you have the `outlook-autocomplete-manager` folder containing `manifest.json`.
+1. Open the **Releases** page on GitHub and download `autocomplete-manager-for-outlook-vX.Y.Z.zip`.
+2. Extract the ZIP archive so you have the `autocomplete-manager-for-outlook` folder containing `manifest.json`.
 3. Load the unpacked folder in your browser:
-   - **Microsoft Edge:** Go to `edge://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted `outlook-autocomplete-manager` folder.
-   - **Google Chrome:** Go to `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted `outlook-autocomplete-manager` folder.
+   - **Microsoft Edge:** Go to `edge://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted `autocomplete-manager-for-outlook` folder.
+   - **Google Chrome:** Go to `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted `autocomplete-manager-for-outlook` folder.
 4. Refresh any open Outlook on the web tab.
 
 ### Option 2: Load directly from the repository
@@ -70,7 +70,7 @@ npm install
 npm run dev              # Launch the interactive sandbox & DOM inspector on http://localhost:3000
 npm test                 # Run unit tests (blacklist, ZIP builder, release version checks)
 npm run lint             # TypeScript typecheck
-npm run build:extension  # Sync extension/ and build release/outlook-autocomplete-manager-v<version>.zip + SHA256SUMS.txt
+npm run build:extension  # Sync extension/ and build release/autocomplete-manager-for-outlook-v<version>.zip + SHA256SUMS.txt
 ```
 
 ### Automated GitHub Releases
@@ -81,8 +81,8 @@ The workflow in `.github/workflows/release.yml` runs on pushes to `main`/`master
 2. Proceeds **only** when a genuinely new, higher, untagged Manifest V3 numeric version (e.g., `1.5.0`) is detected—ignoring dependency-only edits, downgrades, or duplicate versions.
 3. Runs `npm run lint`, `npm test`, `npm run build`, and `npm run build:extension`.
 4. Publishes a GitHub Release tagged `v<version>` with three artifacts attached:
-   - `outlook-autocomplete-manager-v<version>.zip` — nested folder archive for manual **Load unpacked** installs
-   - `outlook-autocomplete-manager-v<version>-chrome-web-store.zip` — root-`manifest.json` archive ready for direct upload to the Chrome Web Store Developer Dashboard
+   - `autocomplete-manager-for-outlook-v<version>.zip` — nested folder archive for manual **Load unpacked** installs
+   - `autocomplete-manager-for-outlook-v<version>-chrome-web-store.zip` — root-`manifest.json` archive ready for direct upload to the Chrome Web Store Developer Dashboard
    - `SHA256SUMS.txt` — SHA-256 checksums for both archives
 
 To publish a new release, bump `"version"` in `package.json` and push to `main`.

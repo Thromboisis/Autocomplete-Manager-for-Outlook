@@ -44,7 +44,7 @@ function main(): void {
 
   // 2. Write clean release staging folder & ZIP archives into release/
   const releaseDir = path.resolve(rootDir, 'release');
-  const unpackedDir = path.join(releaseDir, 'outlook-autocomplete-manager');
+  const unpackedDir = path.join(releaseDir, 'autocomplete-manager-for-outlook');
   fs.rmSync(releaseDir, { recursive: true, force: true });
   fs.mkdirSync(unpackedDir, { recursive: true });
 
@@ -56,22 +56,22 @@ function main(): void {
   }
 
   // Archive A: Unpacked developer ZIP (nested folder for easy extraction + Load unpacked)
-  const unpackedZipName = `outlook-autocomplete-manager-v${version}.zip`;
+  const unpackedZipName = `autocomplete-manager-for-outlook-v${version}.zip`;
   const unpackedZipPath = path.join(releaseDir, unpackedZipName);
   const unpackedZipBytes = createZipUint8Array([
     ...files.map((file) => ({
-      name: `outlook-autocomplete-manager/${file.filename}`,
+      name: `autocomplete-manager-for-outlook/${file.filename}`,
       content: file.content,
     })),
     ...icons.map((icon) => ({
-      name: `outlook-autocomplete-manager/${icon.filename}`,
+      name: `autocomplete-manager-for-outlook/${icon.filename}`,
       content: icon.bytes,
     })),
   ]);
   fs.writeFileSync(unpackedZipPath, unpackedZipBytes);
 
   // Archive B: Chrome Web Store upload ZIP (manifest.json at archive root)
-  const storeZipName = `outlook-autocomplete-manager-v${version}-chrome-web-store.zip`;
+  const storeZipName = `autocomplete-manager-for-outlook-v${version}-chrome-web-store.zip`;
   const storeZipPath = path.join(releaseDir, storeZipName);
   const storeZipBytes = createZipUint8Array([
     ...files.map((file) => ({

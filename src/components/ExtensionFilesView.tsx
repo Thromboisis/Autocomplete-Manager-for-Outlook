@@ -82,7 +82,7 @@ export function ExtensionFilesView({ files, onDownloadZip }: ExtensionFilesViewP
         <div className="flex flex-col gap-1.5 lg:col-span-4">
           <div className="mb-1 flex items-center justify-between px-1">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              outlook-autocomplete-manager/
+              autocomplete-manager-for-outlook/
             </span>
             <button
               type="button"

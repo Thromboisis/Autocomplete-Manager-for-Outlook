@@ -23,11 +23,11 @@ test('createZipUint8Array produces a valid PKZIP archive containing text files a
 
   const entries = [
     ...files.map((file) => ({
-      name: `outlook-autocomplete-manager/${file.filename}`,
+      name: `autocomplete-manager-for-outlook/${file.filename}`,
       content: file.content,
     })),
     ...icons.map((icon) => ({
-      name: `outlook-autocomplete-manager/${icon.filename}`,
+      name: `autocomplete-manager-for-outlook/${icon.filename}`,
       content: icon.bytes,
     })),
   ];
@@ -46,14 +46,14 @@ test('createZipUint8Array produces a valid PKZIP archive containing text files a
 
   // Verify manifest.json and icon entries are present verbatim in Store mode
   const decoded = new TextDecoder().decode(zipBytes);
-  assert.ok(decoded.includes('outlook-autocomplete-manager/manifest.json'));
+  assert.ok(decoded.includes('autocomplete-manager-for-outlook/manifest.json'));
   assert.ok(decoded.includes('"manifest_version": 3'));
   assert.ok(decoded.includes('"128": "icons/icon-128.png"'));
   assert.ok(decoded.includes('https://outlook.cloud.microsoft/*'));
-  assert.ok(decoded.includes('outlook-autocomplete-manager/content.js'));
+  assert.ok(decoded.includes('autocomplete-manager-for-outlook/content.js'));
   assert.ok(decoded.includes('oam-hidden-bar'));
   assert.ok(decoded.includes('oam-restore-btn'));
-  assert.ok(decoded.includes('outlook-autocomplete-manager/popup.js'));
-  assert.ok(decoded.includes('outlook-autocomplete-manager/icons/icon-128.png'));
+  assert.ok(decoded.includes('autocomplete-manager-for-outlook/popup.js'));
+  assert.ok(decoded.includes('autocomplete-manager-for-outlook/icons/icon-128.png'));
 });
 

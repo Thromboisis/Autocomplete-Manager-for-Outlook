@@ -133,7 +133,7 @@ export function GuideView({
             <ol className="space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">01. Extract the bundle:</strong>{' '}
-                Download the ZIP using the top bar button and unzip the <code className="font-mono">outlook-autocomplete-manager</code> folder.
+                Download the ZIP using the top bar button and unzip the <code className="font-mono">autocomplete-manager-for-outlook</code> folder.
               </li>
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">02. Open Extensions:</strong>{' '}
@@ -145,7 +145,7 @@ export function GuideView({
               </li>
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">04. Load unpacked:</strong>{' '}
-                Click <strong>Load unpacked</strong> and select the unzipped <code className="font-mono">outlook-autocomplete-manager</code> folder containing <code className="font-mono">manifest.json</code>.
+                Click <strong>Load unpacked</strong> and select the unzipped <code className="font-mono">autocomplete-manager-for-outlook</code> folder containing <code className="font-mono">manifest.json</code>.
               </li>
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">05. Verify permissions & pin:</strong>{' '}
@@ -156,7 +156,7 @@ export function GuideView({
             <ol className="space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">01. Extract the bundle:</strong>{' '}
-                Download the ZIP using the top bar button and unzip the <code className="font-mono">outlook-autocomplete-manager</code> folder.
+                Download the ZIP using the top bar button and unzip the <code className="font-mono">autocomplete-manager-for-outlook</code> folder.
               </li>
               <li>
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">02. Open Extensions:</strong>{' '}

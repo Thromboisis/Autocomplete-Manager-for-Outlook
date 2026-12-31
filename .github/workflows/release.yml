@@ -66,18 +66,18 @@ jobs:
           TAG: ${{ steps.version_check.outputs.tag }}
           VERSION: ${{ steps.version_check.outputs.version }}
         run: |
-          ZIP_FILE="release/outlook-autocomplete-manager-v${VERSION}.zip"
-          STORE_ZIP_FILE="release/outlook-autocomplete-manager-v${VERSION}-chrome-web-store.zip"
+          ZIP_FILE="release/autocomplete-manager-for-outlook-v${VERSION}.zip"
+          STORE_ZIP_FILE="release/autocomplete-manager-for-outlook-v${VERSION}-chrome-web-store.zip"
           CHECKSUM_FILE="release/SHA256SUMS.txt"
 
           cat <<EOF > release/NOTES.md
           ### Installing in Edge or Chrome (unpacked)
-          1. Download and extract \`outlook-autocomplete-manager-v${VERSION}.zip\`.
+          1. Download and extract \`autocomplete-manager-for-outlook-v${VERSION}.zip\`.
           2. Open \`edge://extensions/\` or \`chrome://extensions/\` and enable **Developer mode**.
-          3. Click **Load unpacked** and select the extracted \`outlook-autocomplete-manager\` folder.
+          3. Click **Load unpacked** and select the extracted \`autocomplete-manager-for-outlook\` folder.
 
           ### Uploading to the Chrome Web Store
-          Upload \`outlook-autocomplete-manager-v${VERSION}-chrome-web-store.zip\` directly in the Chrome Web Store Developer Dashboard (\`manifest.json\` is at the archive root).
+          Upload \`autocomplete-manager-for-outlook-v${VERSION}-chrome-web-store.zip\` directly in the Chrome Web Store Developer Dashboard (\`manifest.json\` is at the archive root).
           EOF
 
           gh release create "${TAG}" \
